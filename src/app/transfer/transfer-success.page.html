@@ -1,0 +1,35 @@
+<ion-header>
+    <ion-toolbar>
+      <ion-title>Transfer Successful</ion-title>
+    </ion-toolbar>
+  </ion-header>
+  
+  <ion-content class="ion-padding success-wrap">
+    <div class="check-wrap">
+      <ion-icon name="checkmark-circle" class="check"></ion-icon>
+    </div>
+  
+    <h2>Funds transferred</h2>
+    <p class="muted">{{ when | date:'medium' }}</p>
+  
+    <ion-card>
+      <ion-card-content>
+        <div class="row">
+          <span class="label">From</span>
+          <span class="value">•••• {{ last4(fromAccount) }}</span>
+        </div>
+        <div class="row">
+          <span class="label">To</span>
+          <span class="value">•••• {{ last4(toAccount) }}</span>
+        </div>
+        <div class="row total">
+          <span class="label">Amount</span>
+          <span class="value amount">${{ amount | number:'1.2-2' }}</span>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  
+    <ion-button expand="block" (click)="done()">Back to Chat</ion-button>
+    <ion-button expand="block" fill="clear" (click)="makeAnother()">Make another transfer</ion-button>
+  </ion-content>
+  

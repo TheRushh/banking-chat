@@ -1,0 +1,53 @@
+<ion-header>
+    <ion-toolbar>
+      <ion-title>Banking Chat</ion-title>
+    </ion-toolbar>
+</ion-header>
+  
+  <ion-content class="chat-content">
+    <div class="messages" #scrollContainer>
+      <ng-container *ngFor="let m of messages; let i = index">
+        <div
+          class="bubble"
+          [ngClass]="{'from-user': m.from==='user', 'from-bot': m.from==='bot'}"
+        >
+          <div class="bubble-text">{{ m.text }}</div>
+          <div class="bubble-meta">{{ m.from === 'user' ? '' : (timestamps[i] | date:'shortTime') }}</div>
+        </div>
+      </ng-container>
+    </div>
+  </ion-content>
+  
+  <ion-footer>
+    <ion-toolbar>
+      <ion-button
+        slot="start"
+        fill="clear"
+        [color]="listening ? 'danger' : 'medium'"
+        (click)="onMic()"
+      >
+        <ion-icon [name]="listening ? 'mic-off' : 'mic'"></ion-icon>
+      </ion-button>
+  
+      <ion-input
+        [(ngModel)]="draft"
+        placeholder="Type your question…"
+        (keydown.enter)="send()"
+        [disabled]="typing"
+      ></ion-input>
+  
+      <ion-spinner *ngIf="typing" slot="end" name="crescent"></ion-spinner>
+  
+      <!-- normal send button -->
+      <ion-button
+        *ngIf="!typing"
+        slot="end"
+        [disabled]="!draft.trim()"
+        (click)="send()"
+      >
+        <ion-icon name="send"></ion-icon>
+      </ion-button>
+    </ion-toolbar>
+  </ion-footer>
+  
+  

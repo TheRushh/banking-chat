@@ -1,0 +1,53 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/chat"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Transfer Funds</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form [formGroup]="form" (ngSubmit)="submit()">
+
+    <ion-item>
+      <ion-label position="stacked">From Account</ion-label>
+      <ion-select formControlName="fromAccount" placeholder="Select source">
+        <ion-select-option 
+          *ngFor="let a of accounts" 
+          [value]="a.accountNumber">
+          {{ a.type }} ••••{{ last4(a) }}
+          <ion-note slot="end">${{ a.balance.toFixed(2) }}</ion-note>
+        </ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">To Account</ion-label>
+      <ion-select formControlName="toAccount" placeholder="Select destination">
+        <ion-select-option 
+          *ngFor="let a of accounts" 
+          [value]="a.accountNumber">
+          {{ a.type }} ••••{{ last4(a) }}
+          <ion-note slot="end">${{ a.balance.toFixed(2) }}</ion-note>
+        </ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Amount</ion-label>
+      <ion-input 
+        type="number" 
+        formControlName="amount" 
+        placeholder="0.00">
+      </ion-input>
+    </ion-item>
+
+    <ion-button expand="block" type="submit" [disabled]="form.invalid">
+      Submit Transfer
+    </ion-button>
+    <ion-button fill="clear" expand="block" (click)="cancel()">
+      Cancel
+    </ion-button>
+  </form>
+</ion-content>

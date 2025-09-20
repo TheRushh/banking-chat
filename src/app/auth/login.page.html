@@ -1,0 +1,51 @@
+    <ion-content class="login-content" fullscreen>
+      <div class="card-wrapper">
+        <div class="card-header">
+          <img src="assets/logo.png" alt="Logo" class="logo" />
+
+        </div>
+  
+        <div class="card">
+          <h1>Login</h1>
+  
+          <form (ngSubmit)="submit()" #f="ngForm">
+            <ion-item lines="full">
+              <ion-label position="floating">Email</ion-label>
+              <ion-input
+                type="email"
+                required
+                [(ngModel)]="email"
+                name="email"
+                autocomplete="username"
+              ></ion-input>
+            </ion-item>
+  
+            <ion-item lines="full">
+              <ion-label position="floating">Password</ion-label>
+              <ion-input
+                type="password"
+                required
+                [(ngModel)]="pass"
+                name="pass"
+                autocomplete="current-password"
+              ></ion-input>
+            </ion-item>
+  
+            <ion-button
+              expand="block"
+              type="submit"
+              [disabled]="f.invalid || loading"
+              class="login-button"
+            >
+              {{ loading ? 'Logging in…' : 'Login' }}
+            </ion-button>
+          </form>
+  
+          <div class="signup-link">
+            Don’t have an account?
+            <a routerLink="/auth/signup">Sign Up</a>
+          </div>
+        </div>
+      </div>
+    </ion-content>
+  
